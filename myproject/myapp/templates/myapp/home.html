@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Home - My Blog{% endblock %}
+
+{% block content %}
+<style>
+    .profile-photo {
+        border: 2px solid #007bff;
+        box-shadow: 0 2px 6px rgba(0, 123, 255, 0.4);
+        object-fit: cover;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-photo:hover {
+        transform: scale(1.05);
+        box-shadow: 0 4px 12px rgba(0, 123, 255, 0.6);
+    }
+</style>
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>All Posts</h2>
+    {% if user.is_authenticated %}
+        <a href="{% url 'add_post' %}" class="btn btn-primary">+ Add New Post</a>
+    {% endif %}
+</div>
+
+{% for post in posts %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title">
+                <a href="{% url 'post_detail' post.id %}" class="text-dark text-decoration-none">
+                    {{ post.title }}
+                </a>
+            </h4>
+
+            <p class="card-text">{{ post.content|linebreaks }}</p>
+
+            <p class="text-muted small mb-2 d-flex align-items-center">
+                {% if post.author.profile.photo %}
+                    <img src="{{ post.author.profile.photo.url }}"
+                         class="rounded-circle me-2 profile-photo"
+                         height="40" width="40"
+                         alt="Profile Photo">
+                {% else %}
+                    <img src="{% static 'images/default.jpg' %}"
+                         class="rounded-circle me-2 profile-photo"
+                         height="40" width="40"
+                         alt="Default Photo">
+                {% endif %}
+                Posted by <strong class="ms-2">{{ post.author.username }}</strong> on 
+                {{ post.created_at|date:"F j, Y, g:i A" }}
+            </p>
+
+            {% if user == post.author %}
+                <a href="{% url 'edit_post' post.id %}" class="btn btn-sm btn-warning me-2">Edit</a>
+                <a href="{% url 'delete_post' post.id %}" class="btn btn-sm btn-danger">Delete</a>
+            {% endif %}
+        </div>
+    </div>
+{% empty %}
+    <p class="text-muted">No posts yet. {% if user.is_authenticated %}Try adding one!{% endif %}</p>
+{% endfor %}
+{% endblock %}

@@ -1,96 +1,307 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Login</title>
-    <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+  <meta charset="UTF-8">
+  <title>Login | My Blog</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #e0f7fa, #f0f4c3);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+    html, body {
+      height: 100%;
+      font-family: 'Inter', sans-serif;
+      overflow: hidden;
+    }
 
-        .login-container {
-            background: white;
-            padding: 40px 30px;
-            border-radius: 15px;
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-            width: 100%;
-            max-width: 400px;
-        }
+    body.night {
+      background: radial-gradient(#0d1b2a, #000);
+    }
 
-        h2 {
-            text-align: center;
-            color: #333;
-            margin-bottom: 25px;
-        }
+    #night-sky {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      overflow: hidden;
+    }
 
-        form p {
-            margin-bottom: 15px;
-        }
+    /* Stars */
+    #stars-layer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+    }
 
-        input[type="text"],
-        input[type="password"],
-        input[type="email"] {
-            width: 100%;
-            padding: 10px 12px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            font-size: 14px;
-            transition: border 0.3s ease;
-        }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      animation: twinkle 2s infinite ease-in-out, fallStar linear infinite;
+    }
 
-        input:focus {
-            border-color: #007bff;
-            outline: none;
-        }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 0.2; }
+    }
 
-        button {
-            width: 100%;
-            padding: 12px;
-            background-color: #28a745;
-            border: none;
-            color: white;
-            font-size: 16px;
-            border-radius: 6px;
-            cursor: pointer;
-            transition: background-color 0.3s ease;
-        }
+    @keyframes fallStar {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(100vh); }
+    }
 
-        button:hover {
-            background-color: #218838;
-        }
+    /* Clouds */
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 50%;
+      filter: blur(12px);
+      animation: moveClouds 60s linear infinite;
+      z-index: -1;
+    }
 
-        p.signup {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 14px;
-        }
+    .cloud:nth-child(1) {
+      width: 300px;
+      height: 100px;
+      top: 80px;
+      left: -200px;
+      animation-delay: 0s;
+    }
 
-        a {
-            color: #007bff;
-            text-decoration: none;
-        }
+    .cloud:nth-child(2) {
+      width: 200px;
+      height: 80px;
+      top: 150px;
+      left: -300px;
+      animation-delay: 20s;
+    }
 
-        a:hover {
-            text-decoration: underline;
-        }
-    </style>
+    @keyframes moveClouds {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(200vw); }
+    }
+
+    /* Moon */
+    .moon {
+      position: absolute;
+      top: 60px;
+      right: 60px;
+      width: 80px;
+      height: 80px;
+      background: radial-gradient(circle at 30% 30%, gold, goldenrod);
+      border-radius: 50%;
+      box-shadow: 0 0 25px gold;
+      z-index: -1;
+      animation: floatMoon 20s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatMoon {
+      0% { transform: translateY(0px); }
+      100% { transform: translateY(-20px); }
+    }
+
+    /* Disney Image */
+    .disney-bottom {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 55vw;
+      height: auto;
+      object-fit: contain;
+      z-index: 1;
+      border-radius: 10px;
+      filter: brightness(1.05);
+    }
+
+    /* Login Container */
+    .login-container {
+      position: relative;
+      background: var(--bg-color, #ffffffcc);
+      padding: 30px 20px;
+      margin: auto;
+      top: 8vh;
+      max-width: 600px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+      color: var(--text-color, #333);
+      z-index: 3;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    .login-container:hover {
+      box-shadow: 0 0 30px rgba(255, 255, 255, 0.1), 0 0 10px #007bff;
+    }
+
+    .dark-mode {
+      --bg-color: #1f1f1fcc;
+      --text-color: #f5f5f5;
+      --subtext-color: #aaa;
+      --input-bg: #2c2c2c;
+    }
+
+    .dark-toggle {
+      text-align: right;
+      margin-bottom: 10px;
+    }
+
+    .toggle-btn {
+      font-size: 14px;
+      border: none;
+      background: none;
+      color: var(--text-color, #333);
+      cursor: pointer;
+    }
+
+    .login-header h2 {
+      font-size: 28px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .login-header p {
+      text-align: center;
+      font-size: 15px;
+      color: var(--subtext-color, #666);
+      margin-bottom: 24px;
+    }
+
+    form label {
+      font-weight: 500;
+      font-size: 14px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    form input {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 20px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      background: var(--input-bg, #fff);
+      color: var(--text-color, #000);
+    }
+
+    form input:focus {
+      outline: none;
+      border-color: #007bff;
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      font-weight: 600;
+      font-size: 16px;
+      background-color: #007bff;
+      border: none;
+      color: #fff;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .signup {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 14px;
+    }
+
+    .signup a {
+      color: #007bff;
+      text-decoration: none;
+    }
+
+    .signup a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
-<body>
-    <div class="login-container">
-        <h2>Login</h2>
-        <form method="POST">
-            {% csrf_token %}
-            {{ form.as_p }}
-            <button type="submit">Login</button>
-        </form>
-        <p class="signup">Don't have an account? <a href="{% url 'register' %}">Register
+<body class="night" id="pageBody">
+  <div id="night-sky">
+    <div class="moon"></div>
+
+    <!-- Stars and Clouds -->
+    <div id="stars-layer"></div>
+    <div class="cloud"></div>
+    <div class="cloud"></div>
+
+    <!-- Disney Image -->
+    <img src="https://wallpapers.com/images/hd/disney-pixar-character-lineup-5ltoowf10u0ujhwu.png" class="disney-bottom" alt="Disney Bottom">
+  </div>
+
+  <!-- Login Form -->
+  <div class="login-container" id="loginBox">
+    <div class="dark-toggle">
+      <button class="toggle-btn" onclick="toggleDarkMode()">🌙 Toggle Dark Mode</button>
+    </div>
+
+    <div class="login-header">
+      <h2>Login to My Blog</h2>
+      <p>Enter your credentials</p>
+    </div>
+
+    <form method="post" action="{% url 'login' %}">
+  {% csrf_token %}
+  <label for="username">Username</label>
+  <input type="text" id="username" name="username" placeholder="Enter username" required>
+
+  <label for="password">Password</label>
+  <input type="password" id="password" name="password" placeholder="Enter password" required>
+
+  <button type="submit">Login</button>
+</form>
+
+    <p class="signup">
+      Don't have an account? <a href="{% url 'register' %}">Sign up</a>
+    </p>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      const box = document.getElementById('loginBox');
+      box.classList.toggle('dark-mode');
+      localStorage.setItem('darkMode', box.classList.contains('dark-mode'));
+    }
+
+    function generateStars(count) {
+      const starsLayer = document.getElementById('stars-layer');
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('div');
+        const size = Math.random() * 2 + 1;
+        const duration = Math.random() * 30 + 30; // 30s to 60s
+        const delay = Math.random() * 10;
+        star.classList.add('star');
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.animationDuration = `2s, ${duration}s`;
+        star.style.animationDelay = `0s, ${delay}s`;
+        starsLayer.appendChild(star);
+      }
+    }
+
+    function applyTimeBasedTheme() {
+      const saved = localStorage.getItem('darkMode') === 'true';
+      if (saved) document.getElementById('loginBox').classList.add('dark-mode');
+      generateStars(100);
+    }
+
+    window.onload = applyTimeBasedTheme;
+  </script>
+</body>
+</html>

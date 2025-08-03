@@ -3,9 +3,9 @@
 {% block content %}
 <style>
   body {
-    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    background: linear-gradient(135deg, #f6f9fc, #e0eafc);
     font-family: 'Segoe UI', sans-serif;
-    padding-top: 40px;
+    padding-top: 50px;
   }
 
   .profile-wrapper {
@@ -16,45 +16,50 @@
   }
 
   .profile-card {
-    background: rgba(255, 255, 255, 0.75);
+    background: rgba(255, 255, 255, 0.9);
     backdrop-filter: blur(20px);
-    border-radius: 24px;
-    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
     width: 100%;
-    max-width: 720px;
+    max-width: 750px;
     padding: 40px;
-    animation: popUp 0.6s ease;
-    transition: all 0.3s ease;
+    animation: popIn 0.5s ease-in-out;
   }
 
   .profile-card h2 {
     text-align: center;
-    color: #333;
-    margin-bottom: 30px;
+    color: #2d3748;
+    margin-bottom: 35px;
     font-weight: 600;
-    letter-spacing: 1px;
+    font-size: 1.8rem;
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 15px;
   }
 
   legend {
-    font-size: 1.2rem;
+    font-size: 1.15rem;
     font-weight: 500;
-    color: #444;
-    margin-bottom: 10px;
+    color: #4a5568;
+    margin-bottom: 15px;
+    border-left: 4px solid #667eea;
+    padding-left: 10px;
   }
 
   .btn-save {
     background: linear-gradient(135deg, #667eea, #764ba2);
     border: none;
-    color: white;
+    color: #fff;
     font-weight: 600;
     font-size: 1rem;
-    padding: 12px;
+    padding: 12px 20px;
     border-radius: 10px;
-    transition: transform 0.3s ease;
+    transition: all 0.3s ease;
+    width: 100%;
   }
 
   .btn-save:hover {
-    transform: scale(1.05);
+    background: linear-gradient(135deg, #5a67d8, #6b46c1);
+    transform: scale(1.03);
   }
 
   .form-group {
@@ -62,17 +67,20 @@
   }
 
   img.profile-preview {
-    max-width: 120px;
-    height: auto;
+    max-width: 100px;
     border-radius: 50%;
     margin-bottom: 10px;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
   }
 
-  @keyframes popUp {
+  .alert {
+    font-size: 0.95rem;
+  }
+
+  @keyframes popIn {
     from {
       opacity: 0;
-      transform: scale(0.95) translateY(20px);
+      transform: scale(0.95) translateY(30px);
     }
     to {
       opacity: 1;
@@ -83,7 +91,7 @@
 
 <div class="container profile-wrapper">
   <div class="profile-card">
-    <h2>✨ Edit Your Profile</h2>
+    <h2>Update Your Profile</h2>
 
     <form method="post" enctype="multipart/form-data" novalidate>
       {% csrf_token %}
@@ -98,10 +106,10 @@
       {% endif %}
 
       <fieldset class="mb-4">
-        <legend>👤 Profile Info</legend>
+        <legend>Profile Information</legend>
 
         {% if user.profile.photo %}
-          <img src="{{ user.profile.photo.url }}" class="profile-preview" alt="Profile Picture">
+          <img src="{{ user.profile.photo.url }}" class="profile-preview" alt="Profile Photo">
         {% endif %}
 
         {{ user_form.as_p }}
@@ -109,12 +117,12 @@
       </fieldset>
 
       <fieldset class="mb-4">
-        <legend>🔒 Change Password</legend>
+        <legend>Change Password</legend>
         {{ password_form.as_p }}
       </fieldset>
 
-      <div class="d-grid">
-        <button type="submit" class="btn btn-save">💾 Save Changes</button>
+      <div class="d-grid mt-4">
+        <button type="submit" class="btn btn-save">Save Changes</button>
       </div>
     </form>
   </div>

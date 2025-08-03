@@ -51,6 +51,15 @@
     {% if post.image %}
         <img src="{{ post.image.url }}" class="card-img-top" alt="Post Image">
     {% endif %}
+
+    {% if post.video %}
+        <video width="480" height="270" controls class="rounded mt-3">
+    <source src="{{ post.video.url }}" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+    {% endif %}
+
     <div class="card-body">
         <h2 class="card-title">{{ post.title }}</h2>
         <p class="card-text">{{ post.content|linebreaks }}</p>
